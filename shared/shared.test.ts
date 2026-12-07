@@ -64,6 +64,9 @@ describe('progression', () => {
     expect(suggestNext([{ weight: 30, reps: 8 }, { weight: 30, reps: 8 }], 8, 'assist', 5))
       .toEqual({ weight: 25, reason: 'step_up' });
   });
+  it('treats 0 kg as not entered', () => {
+    expect(suggestNext([{ weight: 0, reps: 10 }, { weight: 0, reps: 10 }], 10, 'weight', 2.5).reason).toBe('first_time');
+  });
   it('has nothing to suggest the first time', () => {
     expect(suggestNext([], 10, 'weight', 2.5).reason).toBe('first_time');
   });

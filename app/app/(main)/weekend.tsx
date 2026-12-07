@@ -1,5 +1,6 @@
 import { useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
+import { View } from 'react-native';
 import { isoDate } from '../../../shared/schedule';
 import { cricketFor, newId, saveCricket, type CricketRow } from '../../src/db/repo';
 import { useSession } from '../../src/session';
@@ -55,10 +56,10 @@ export default function Weekend() {
       <Muted>Overs bowled are the biggest load a pace bowler's body takes all week.</Muted>
 
       <Card>
-        <Row>
+        <View style={{ gap: 14 }}>
           <Stepper value={row.matches} onChange={(v) => set({ matches: v })} step={1} min={0} max={10} decimals={false} caption="matches" />
           <Stepper value={row.overs_bowled} onChange={(v) => set({ overs_bowled: v })} step={1} min={0} max={60} caption="overs bowled" />
-        </Row>
+        </View>
       </Card>
 
       <Card>

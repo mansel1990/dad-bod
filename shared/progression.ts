@@ -18,8 +18,10 @@ export function suggestNext(
   step: number,
 ): Suggestion {
   if (last.length === 0) return { weight: null, reason: 'first_time' };
-  const weights = last.map((s) => s.weight).filter((w): w is number => w != null);
+  // 0 kg means "not entered" (an early bug saved 0 for every set), so ignore it.
+  const weights = last.map((s) => s.weight).filter((w): w is number => w != null && w > 0);
   const weight = weights.length ? weights[weights.length - 1] : null;
+  if (weight == null && (log === 'weight' || log === 'assist')) return { weight: null, reason: 'first_time' };
   if (weight == null || repsTop == null) return { weight, reason: 'repeat' };
 
   const allTop = last.every((s) => s.reps >= repsTop);

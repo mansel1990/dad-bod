@@ -108,7 +108,7 @@ export default function Workout() {
       setHint(ex.log === 'weight' || ex.log === 'assist' ? suggestionLine(suggestion, ex.log) : null);
       setLastLine(
         last.length
-          ? `Last time: ${ex.log === 'weight' || ex.log === 'assist' ? `${fmtKg(last[0].weight_kg)} × ` : ''}${last.map((s) => s.reps ?? `${s.seconds}s`).join(', ')}`
+          ? `Last time: ${(ex.log === 'weight' || ex.log === 'assist') && (last[0].weight_kg ?? 0) > 0 ? `${fmtKg(last[0].weight_kg)} × ` : ''}${last.map((s) => s.reps ?? `${s.seconds}s`).join(', ')}`
           : null,
       );
     })().catch(() => {});
@@ -285,7 +285,7 @@ export default function Workout() {
           {!editing && hint ? <Body style={{ color: colors.accent }}>{hint}</Body> : null}
           {!editing && lastLine ? <Muted>{lastLine}</Muted> : null}
           {editing && editing.seconds != null ? null : (
-          <Row style={{ alignItems: 'flex-start', marginTop: 4 }}>
+          <View style={{ gap: 14, marginTop: 4 }}>
             {ex.log === 'weight' || ex.log === 'assist' ? (
               <Stepper
                 value={weight}
@@ -297,7 +297,7 @@ export default function Workout() {
               />
             ) : null}
             <Stepper value={reps} onChange={setReps} step={1} min={0} max={100} decimals={false} caption={step.item.perSide ? 'reps / side' : 'reps'} />
-          </Row>
+          </View>
           )}
         </Card>
       ) : null}
