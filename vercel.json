@@ -1,6 +1,10 @@
 {
+  "buildCommand": "npm run migrate:ci",
   "rewrites": [
-    { "source": "/", "destination": "/api/home" }
+    {
+      "source": "/",
+      "destination": "/api/home"
+    }
   ],
   "functions": {
     "api/**/*.ts": {
