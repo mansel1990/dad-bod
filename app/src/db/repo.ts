@@ -29,18 +29,18 @@ export async function saveRow(
 
 // ---------- profile and prefs
 
-export type Profile = { user_id: string; email: string; name: string | null; program_start: string };
+export type Profile = { user_id: string; username: string; name: string | null; program_start: string };
 
 export async function loadProfile(db: SQLiteDatabase): Promise<Profile | null> {
-  return db.getFirstAsync<Profile>('select user_id, email, name, program_start from profile where id = 1');
+  return db.getFirstAsync<Profile>('select user_id, username, name, program_start from profile where id = 1');
 }
 
 export async function saveProfile(db: SQLiteDatabase, p: Profile): Promise<void> {
   await db.runAsync(
-    `insert into profile (id, user_id, email, name, program_start) values (1, ?, ?, ?, ?)
-     on conflict (id) do update set user_id = excluded.user_id, email = excluded.email,
+    `insert into profile (id, user_id, username, name, program_start) values (1, ?, ?, ?, ?)
+     on conflict (id) do update set user_id = excluded.user_id, username = excluded.username,
        name = excluded.name, program_start = excluded.program_start`,
-    p.user_id, p.email, p.name, p.program_start,
+    p.user_id, p.username, p.name, p.program_start,
   );
 }
 

@@ -24,7 +24,6 @@ npm run migrate
 | --- | --- |
 | `DATABASE_URL` | Neon connection string from this Vercel project's own database |
 | `JWT_SECRET` | `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
-| `ALLOWED_EMAILS` | Optional. Comma list of emails allowed to create an account |
 | `MUSCLEWIKI_API_KEY` | Optional. Free key from api.musclewiki.com, used for demo videos |
 | `BLOB_READ_WRITE_TOKEN` | Optional. Added automatically when Vercel Blob is connected to the project |
 
@@ -34,7 +33,7 @@ Add the same variables in the Vercel project settings, then deploy (`npx vercel 
 
 | Method | Path | Auth |
 | --- | --- | --- |
-| POST | `/api/auth/password` | `{ mode: signin\|signup, email, password, name? }` → `{ jwt, user }` |
+| POST | `/api/auth/password` | `{ mode: signin\|signup, username, password }` → `{ jwt, user }` |
 | GET, PATCH | `/api/me` | Bearer. PATCH `{ name?, program_start? }` |
 | POST | `/api/sync` | Bearer. `{ since, push }` → `{ cursor, pull }` |
 | GET | `/api/demo?exercise=<id>` | Bearer. `{ video_url, steps }`, or 404 if there is no demo |

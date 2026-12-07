@@ -97,7 +97,7 @@ export default function Me() {
     >
       <Kicker>{profile ? `WEEK ${trainingWeek(profile.program_start, new Date())} OF THE PROGRAMME` : 'YOU'}</Kicker>
       <H1>{profile?.name?.split(' ')[0] ?? 'Captain'}</H1>
-      <Muted>{profile?.email}</Muted>
+      <Muted>@{profile?.username}</Muted>
 
       <Card onPress={() => router.push('/history')} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
         <Icon name="book-open" color={colors.accent} />

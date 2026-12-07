@@ -33,21 +33,20 @@ export default function SignIn() {
   const { jwt, signIn } = useSession();
   const colors = usePalette();
   const [mode, setMode] = useState<'signin' | 'signup'>('signin');
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   if (jwt) return <Redirect href="/" />;
 
   const signup = mode === 'signup';
-  const ready = email.includes('@') && password.length >= 8 && (!signup || name.trim().length > 0);
+  const ready = username.trim().length >= 3 && password.length >= 6;
 
   const submit = async () => {
     setBusy(true);
     setError(null);
     try {
-      await signIn({ mode, email: email.trim(), password, name: signup ? name.trim() : undefined });
+      await signIn({ mode, username: username.trim().toLowerCase(), password });
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Sign-in failed. Check your connection.');
     } finally {
@@ -63,22 +62,21 @@ export default function SignIn() {
         <Body>{brand.tagline} Four evenings a week, built around your weekend cricket.</Body>
       </View>
       <View style={{ gap: 14 }}>
-        {signup ? <Field label="Your name" value={name} onChangeText={setName} placeholder="Sanjay" autoComplete="name" textContentType="name" /> : null}
         <Field
-          label="Email"
-          value={email}
-          onChangeText={setEmail}
-          placeholder="you@example.com"
-          keyboardType="email-address"
+          label="Username"
+          value={username}
+          onChangeText={setUsername}
+          placeholder="sanjay"
           autoCapitalize="none"
-          autoComplete="email"
-          textContentType="emailAddress"
+          autoCorrect={false}
+          autoComplete="username"
+          textContentType="username"
         />
         <Field
           label="Password"
           value={password}
           onChangeText={setPassword}
-          placeholder={signup ? 'At least 8 characters' : ''}
+          placeholder={signup ? 'At least 6 characters' : ''}
           secureTextEntry
           autoCapitalize="none"
           autoComplete={signup ? 'new-password' : 'current-password'}

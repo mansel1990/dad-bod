@@ -4,7 +4,7 @@ const pool = createPool();
 const client = await pool.connect();
 try {
   await client.query('BEGIN');
-  const found = await client.query(`select id from dadbod.users where google_sub = 'dev-local'`);
+  const found = await client.query(`select id from dadbod.users where lower(username) = 'dev'`);
   const id = found.rows[0]?.id as string | undefined;
   if (id) {
     for (const table of ['set_logs', 'sessions', 'journal_entries', 'cricket_logs', 'body_metrics']) {

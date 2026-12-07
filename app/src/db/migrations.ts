@@ -38,7 +38,7 @@ create unique index cricket_weekend on cricket_logs (weekend_of) where deleted_a
 create table profile (
   id integer primary key check (id = 1),
   user_id text not null,
-  email text not null,
+  username text not null,
   name text,
   program_start text not null
 );

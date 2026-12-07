@@ -21,16 +21,16 @@ function errorMessage(body: unknown, status: number): string {
 
 function asProfile(value: unknown): Profile {
   const r = (value ?? {}) as Record<string, unknown>;
-  if (typeof r.id !== 'string' || typeof r.email !== 'string') throw new Error('Profile response was incomplete');
+  if (typeof r.id !== 'string' || typeof r.username !== 'string') throw new Error('Profile response was incomplete');
   return {
     user_id: r.id,
-    email: r.email,
+    username: r.username,
     name: typeof r.name === 'string' ? r.name : null,
     program_start: typeof r.program_start === 'string' ? r.program_start.slice(0, 10) : new Date().toISOString().slice(0, 10),
   };
 }
 
-export type AuthInput = { mode: 'signin' | 'signup'; email: string; password: string; name?: string };
+export type AuthInput = { mode: 'signin' | 'signup'; username: string; password: string };
 
 export async function authenticate(input: AuthInput): Promise<{ jwt: string; profile: Profile }> {
   const response = await fetch(`${apiBaseUrl()}/api/auth/password`, {

@@ -1,6 +1,6 @@
 import { SignJWT, jwtVerify } from 'jose';
 
-export type AuthUser = { id: string; email: string };
+export type AuthUser = { id: string; username: string };
 
 function secret(): Uint8Array {
   const value = process.env.JWT_SECRET;
@@ -10,7 +10,7 @@ function secret(): Uint8Array {
 
 /** App session, about 90 days, so the phone can stay offline. */
 export async function signUserJwt(user: AuthUser): Promise<string> {
-  return new SignJWT({ email: user.email })
+  return new SignJWT({ username: user.username })
     .setProtectedHeader({ alg: 'HS256' })
     .setSubject(user.id)
     .setIssuedAt()
@@ -20,8 +20,8 @@ export async function signUserJwt(user: AuthUser): Promise<string> {
 
 export async function verifyUserJwt(token: string): Promise<AuthUser> {
   const { payload } = await jwtVerify(token, secret());
-  if (!payload.sub || typeof payload.email !== 'string') {
+  if (!payload.sub || typeof payload.username !== 'string') {
     throw new Error('invalid token');
   }
-  return { id: payload.sub, email: payload.email };
+  return { id: payload.sub, username: payload.username };
 }

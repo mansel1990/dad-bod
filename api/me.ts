@@ -6,7 +6,7 @@ import { patchMeSchema, zodHttpError } from './_lib/schemas.js';
 
 async function loadUser(client: PoolClient, id: string) {
   const result = await client.query(
-    'select id, email, name, program_start from dadbod.users where id = $1',
+    'select id, username, name, program_start from dadbod.users where id = $1',
     [id],
   );
   if (!result.rows[0]) throw new HttpError(401, 'invalid or expired token');

@@ -4,9 +4,12 @@ import { HttpError } from './errors.js';
 
 export const passwordAuthSchema = z.object({
   mode: z.enum(['signin', 'signup']),
-  email: z.string().trim().email().max(200),
-  password: z.string().min(8, 'Password must be at least 8 characters').max(200),
-  name: z.string().trim().min(1).max(80).optional(),
+  username: z
+    .string()
+    .trim()
+    .toLowerCase()
+    .regex(/^[a-z0-9._-]{3,30}$/, 'Username: 3–30 letters, numbers, dots, dashes or underscores'),
+  password: z.string().min(6, 'Password must be at least 6 characters').max(200),
 });
 
 export const patchMeSchema = z
