@@ -22,7 +22,7 @@ Each person signs in with a username and password. The APK may be shared with fa
 6. **Progression nudges.** When every set hits the top of the rep range, the next session suggests more weight (or less assistance on assisted pull-ups).
 7. **Offline first.** Everything works in the gym without signal, then syncs.
 
-Later: a progress screen (lift trends, weekly gym + cricket load, knee trend), a knee trend warning, editable plans, progress photos (Vercel Blob), and harder ab work after about 3 months.
+Later: a progress screen (lift trends, weekly gym + cricket load, knee trend), a knee trend warning, editable plans, progress photos, and harder ab work after about 3 months.
 
 ## The programme (v1)
 
@@ -41,7 +41,7 @@ Weeks 1–2 cap every main exercise at 2 sets. From week 3, sets follow the plan
 
 This is the same as AllSquare.
 
-- `app/`: Expo SDK 57, expo-router, Android-only APK through EAS, expo-sqlite (offline), expo-secure-store (JWT), expo-notifications (reminders), expo-video plus expo-file-system (cached demos), Poppins.
+- `app/`: Expo SDK 57, expo-router, Android-only APK through EAS, expo-sqlite (offline), expo-secure-store (JWT), expo-notifications (reminders), demo photos from free-exercise-db, Poppins.
 - `api/`: Vercel Node functions. username + password (scrypt hash in Postgres), app JWT signed with jose for 90 days, request bodies checked with zod.
 - `db/`: Neon Postgres in its own Vercel project. Everything lives in schema `dadbod`.
 - `shared/`: exercise catalogue, programme, schedule maths, progression, sync table definitions, theme. These are used by both the API and the app.
@@ -54,15 +54,9 @@ Synced tables: `sessions`, `set_logs`, `journal_entries`, `cricket_logs`, `body_
 
 ## Exercise demos
 
-Demos come from MuscleWiki (front-angle videos). Its free tier allows 500 API calls a month, and each video stream counts as a call, so each video is fetched only once:
+Demo photos come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is public domain. Each exercise has a start photo and an end photo, and the app flips between them every 0.9 s as a loop, loading them straight from GitHub. No key, server or storage is needed. The mapping is the `demo` field in `shared/exercises.ts`. An exercise without a match (for example the wall sit or the 90/90 stretch) shows a "Watch a form video" link to a YouTube search instead.
 
-1. The app asks `GET /api/demo?exercise=<id>`.
-2. The API checks `dadbod.exercise_media`. On a miss, it searches MuscleWiki using the exercise's `mwQuery`, downloads the front video with the server key, stores it in Vercel Blob and records the URL.
-3. The app downloads the Blob URL once into its cache folder and plays it from there.
-
-About 45 exercises means about 90 calls once, then no more. Without `MUSCLEWIKI_API_KEY`, the API returns 404 and the app shows "Open on MuscleWiki" instead.
-
-MuscleWiki publishes no terms on caching. That's fine for a personal app; check their licence before sharing the app outside the family.
+MuscleWiki's videos were the first plan, but its free plan can't be called from a server, so that would need a paid plan.
 
 ## Environment
 
@@ -70,8 +64,6 @@ MuscleWiki publishes no terms on caching. That's fine for a personal app; check 
 | --- | --- | --- |
 | `DATABASE_URL` | API | Neon connection string |
 | `JWT_SECRET` | API | App JWT |
-| `MUSCLEWIKI_API_KEY` | API | Demo lookup (optional) |
-| `BLOB_READ_WRITE_TOKEN` | API | Vercel Blob for cached demos (added automatically when Blob is connected) |
 | `EXPO_PUBLIC_API_BASE_URL` | App | e.g. `https://dad-bod-brown.vercel.app` |
 
 Package name: `com.sanjay.dadbod`.

@@ -5,7 +5,7 @@ A gym app built around weekend cricket: a weekly programme, a workout player wit
 - `docs/PRD.md`: what it does and why
 - `docs/DESIGN.md`: colours, type, and the one-action-per-screen rule
 - `shared/`: programme, exercises, schedule maths, progression, sync table list, theme. This is the only copy, and both the API and the app use it.
-- `api/`: Vercel functions (`auth/password`, `me`, `sync`, `demo`). Helpers are in `api/_lib/`.
+- `api/`: Vercel functions (`auth/password`, `me`, `sync`). Helpers are in `api/_lib/`.
 - `db/migrations/`: schema `dadbod` only
 - `app/`: the Expo app (`com.sanjay.dadbod`)
 
@@ -24,8 +24,6 @@ npm run migrate
 | --- | --- |
 | `DATABASE_URL` | Neon connection string from this Vercel project's own database |
 | `JWT_SECRET` | `node -e "console.log(require('crypto').randomBytes(32).toString('base64url'))"` |
-| `MUSCLEWIKI_API_KEY` | Optional. Free key from api.musclewiki.com, used for demo videos |
-| `BLOB_READ_WRITE_TOKEN` | Optional. Added automatically when Vercel Blob is connected to the project |
 
 Add the same variables in the Vercel project settings, then deploy (`npx vercel --prod`, or push to `main` once the repo is connected).
 
@@ -36,7 +34,6 @@ Add the same variables in the Vercel project settings, then deploy (`npx vercel 
 | POST | `/api/auth/password` | `{ mode: signin\|signup, username, password }` → `{ jwt, user }` |
 | GET, PATCH | `/api/me` | Bearer. PATCH `{ name?, program_start? }` |
 | POST | `/api/sync` | Bearer. `{ since, push }` → `{ cursor, pull }` |
-| GET | `/api/demo?exercise=<id>` | Bearer. `{ video_url, steps }`, or 404 if there is no demo |
 
 To test with curl, run `npm run dev-token` for a local JWT (no sign-in needed), then call `/api/sync` with `{"since":0,"push":{}}`. Afterwards, `npm run delete-dev-user` removes the dev user.
 

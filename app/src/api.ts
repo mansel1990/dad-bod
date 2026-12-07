@@ -51,18 +51,3 @@ export async function getMe(jwt: string): Promise<Profile> {
   if (!response.ok) throw new Error(errorMessage(body, response.status));
   return asProfile(body);
 }
-
-export type DemoInfo = { video_url: string; steps: string[] };
-
-/** null means MuscleWiki has no demo (or the server has no key yet). */
-export async function getDemo(jwt: string, exerciseId: string): Promise<DemoInfo | null> {
-  const response = await fetch(`${apiBaseUrl()}/api/demo?exercise=${encodeURIComponent(exerciseId)}`, {
-    headers: { Authorization: `Bearer ${jwt}` },
-  });
-  if (response.status === 404) return null;
-  const body = await readBody(response);
-  if (!response.ok) throw new Error(errorMessage(body, response.status));
-  const r = (body ?? {}) as Record<string, unknown>;
-  if (typeof r.video_url !== 'string') return null;
-  return { video_url: r.video_url, steps: Array.isArray(r.steps) ? r.steps.map(String) : [] };
-}
