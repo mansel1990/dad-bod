@@ -1,5 +1,6 @@
 {
-  "buildCommand": "npm run migrate:ci",
+  "buildCommand": "npm run migrate:ci && mkdir -p public",
+  "outputDirectory": "public",
   "rewrites": [
     {
       "source": "/",
