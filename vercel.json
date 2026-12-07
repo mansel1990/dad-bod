@@ -1,0 +1,10 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/api/home" }
+  ],
+  "functions": {
+    "api/**/*.ts": {
+      "includeFiles": "{shared/**,db/**,api/_lib/**}"
+    }
+  }
+}

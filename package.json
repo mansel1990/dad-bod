@@ -1,0 +1,29 @@
+{
+  "name": "dad-bod",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "migrate": "node --env-file=.env --experimental-strip-types db/migrate.ts",
+    "dev-token": "node --env-file=.env --experimental-strip-types db/dev-token.ts",
+    "delete-dev-user": "node --env-file=.env --experimental-strip-types db/delete-dev-user.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.21",
+    "@types/ws": "^8.18.1",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^1.1.0",
+    "@vercel/blob": "^2.0.0",
+    "google-auth-library": "^11.1.0",
+    "jose": "^6.2.12",
+    "ws": "^8.21.3",
+    "zod": "^3.25.76"
+  }
+}
