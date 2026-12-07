@@ -3,8 +3,10 @@ import type { ExpoConfig } from 'expo/config';
 const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
 const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 
-if (!apiBaseUrl) throw new Error('EXPO_PUBLIC_API_BASE_URL is required');
-if (!googleWebClientId) throw new Error('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is required');
+if (process.env.EAS_BUILD) {
+  if (!apiBaseUrl) throw new Error('EXPO_PUBLIC_API_BASE_URL is required');
+  if (!googleWebClientId) throw new Error('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is required');
+}
 
 const config: ExpoConfig = {
   name: 'Dad Bod',
@@ -46,7 +48,7 @@ const config: ExpoConfig = {
   extra: {
     apiBaseUrl,
     googleWebClientId,
-    // eas: { projectId: 'run `npx eas-cli init` and paste the id here' },
+    eas: { projectId: 'ef1e8f86-21ab-4a75-9e5f-6f29326b606b' },
   },
 };
 
