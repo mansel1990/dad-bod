@@ -99,13 +99,6 @@ export default function Journal() {
         ) : null}
       </Card>
 
-      {hadSession ? (
-        <Card>
-          <Label>Session effort</Label>
-          <Scale values={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} value={row.effort} onChange={(v) => set({ effort: v })} labels={['Easy', 'All out']} />
-        </Card>
-      ) : null}
-
       <Card>
         <Label>Anything else?</Label>
         <Muted>How the session went, a niggle, what to try next time. Optional.</Muted>
@@ -118,6 +111,14 @@ export default function Journal() {
           style={{ minHeight: 110, backgroundColor: colors.raised, borderRadius: 12, padding: 12, color: colors.text, fontFamily: fonts.body, fontSize: 15, textAlignVertical: 'top' }}
         />
       </Card>
+
+      {hadSession ? (
+        <Card>
+          <Label>Session effort</Label>
+          <Scale values={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10]} value={row.effort} onChange={(v) => set({ effort: v })} labels={['Easy', 'All out']} />
+        </Card>
+      ) : null}
+
     </Screen>
   );
 }

@@ -88,8 +88,8 @@ export const week: Record<DayKey, Day> = {
         ],
       },
       {
-        kind: 'finisher', title: 'Finisher', minutes: 8, items: [
-          { ex: 'bike', seconds: 480, note: 'Easy. Helps the knees recover from the weekend.' },
+        kind: 'finisher', title: 'Finisher', minutes: 5, items: [
+          { ex: 'bike', seconds: 300, note: 'Easy. Helps the knees recover from the weekend.' },
         ],
       },
       cooldown,
@@ -164,8 +164,8 @@ export const week: Record<DayKey, Day> = {
         ],
       },
       {
-        kind: 'finisher', title: 'Finisher', minutes: 10, items: [
-          { ex: 'bike', seconds: 600, note: 'Steady bike or elliptical. From week 7: 30s hard / 60s easy × 6' },
+        kind: 'finisher', title: 'Finisher', minutes: 5, items: [
+          { ex: 'bike', seconds: 300, note: 'Easy spin to cool the legs down' },
         ],
       },
       cooldown,
@@ -174,18 +174,21 @@ export const week: Record<DayKey, Day> = {
   fri: {
     key: 'fri',
     type: 'gym',
-    title: 'Stamina + mobility',
-    why: 'Builds the engine without tiring your legs for the weekend.',
+    title: 'Core + mobility',
+    why: 'Your cardio is already good, so Friday builds core and keeps the legs fresh for the weekend.',
     blocks: [
       {
         kind: 'warmup', title: 'Warm-up', minutes: 5, items: [
-          { ex: 'walk', seconds: 300 },
+          { ex: 'bike', seconds: 300, note: 'Easy, or a brisk walk' },
         ],
       },
       {
-        kind: 'main', title: 'Steady cardio', minutes: 30, items: [
-          { ex: 'incline_walk', seconds: 1680, note: 'Or elliptical or bike. You should be able to talk.' },
-          { ex: 'wall_sit', sets: 3, seconds: 30 },
+        kind: 'main', title: 'Core', minutes: 20, items: [
+          { ex: 'push_up', sets: 2, note: 'Stop 2–3 reps before you can\'t do another', rest: 60 },
+          { ex: 'plank', sets: 2, seconds: 40, rest: 45 },
+          { ex: 'side_plank', sets: 2, seconds: 30, perSide: true, rest: 30 },
+          { ex: 'dead_bug', sets: 2, reps: [8, 8], perSide: true, rest: 45 },
+          { ex: 'wall_sit', sets: 3, seconds: 30, rest: 45, note: 'Keeps the knee tendon happy' },
         ],
       },
       {

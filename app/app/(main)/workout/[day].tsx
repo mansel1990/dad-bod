@@ -7,12 +7,14 @@ import { fmtKg, suggestNext, suggestionLine } from '../../../../shared/progressi
 import { effectiveSets, repsLabel, trainingWeek } from '../../../../shared/schedule';
 import { Demo } from '../../../src/Demo';
 import {
+  deleteSet,
   finishSession,
   lastTimeSets,
   loadProfile,
   logSet,
   openSession,
   setsInSession,
+  updateSet,
   type SessionRow,
   type SetRow,
 } from '../../../src/db/repo';
@@ -52,6 +54,7 @@ export default function Workout() {
   const [finishing, setFinishing] = useState(false);
   const [effort, setEffort] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
+  const [editing, setEditing] = useState<SetRow | null>(null);
 
   // Set inputs, prefilled from last time.
   const [weight, setWeight] = useState(0);
@@ -90,6 +93,7 @@ export default function Workout() {
     let active = true;
     setTimerEndsAt(null);
     setTimerDone(false);
+    setEditing(null);
     (async () => {
       const last = await lastTimeSets(db, ex.id, session.id);
       if (!active) return;
@@ -133,6 +137,31 @@ export default function Workout() {
     if (logged) void record({ weight_kg: null, reps: null, seconds: step.item.seconds ?? null });
   }, [timer, timerEndsAt, logged, record, step.item.seconds]);
 
+  const saveEdit = async () => {
+    if (!session || !editing) return;
+    await updateSet(db, session.id, {
+      ...editing,
+      weight_kg: ex.log === 'weight' || ex.log === 'assist' ? weight : editing.weight_kg,
+      reps: editing.seconds != null ? editing.reps : reps,
+    });
+    setSets(await setsInSession(db, session.id));
+    setEditing(null);
+  };
+
+  const removeEditing = async () => {
+    if (!session || !editing) return;
+    await deleteSet(db, session.id, editing);
+    setSets(await setsInSession(db, session.id));
+    setEditing(null);
+  };
+
+  const startEdit = (set: SetRow) => {
+    tap();
+    setEditing(set);
+    if (set.weight_kg != null) setWeight(set.weight_kg);
+    if (set.reps != null) setReps(set.reps);
+  };
+
   const next = () => {
     setRestEndsAt(null);
     if (index + 1 >= steps.length) setFinishing(true);
@@ -174,7 +203,11 @@ export default function Workout() {
   let action: { label: string; onPress: () => void; disabled?: boolean; icon?: 'check' | 'play' | 'arrow-right' | 'flag' };
   const last = index + 1 >= steps.length;
   const nextLabel = last ? 'Finish' : 'Next exercise';
-  if (logged && doneSets < target) {
+  if (editing) {
+    action = editing.seconds != null
+      ? { label: 'Done', icon: 'check', onPress: () => setEditing(null) }
+      : { label: `Update set ${editing.set_no}`, icon: 'check', onPress: () => void saveEdit() };
+  } else if (logged && doneSets < target) {
     if (isTimed) {
       action = timerEndsAt
         ? { label: clock(timer), onPress: () => {}, disabled: true }
@@ -238,10 +271,20 @@ export default function Workout() {
         </Card>
       ) : null}
 
-      {logged && !isTimed && doneSets < target ? (
+      {editing || (logged && !isTimed && doneSets < target) ? (
         <Card>
-          {hint ? <Body style={{ color: colors.accent }}>{hint}</Body> : null}
-          {lastLine ? <Muted>{lastLine}</Muted> : null}
+          {editing ? (
+            <Row style={{ justifyContent: 'space-between' }}>
+              <Label>Editing set {editing.set_no}</Label>
+              <Row>
+                <TextButton label="Delete" icon="trash-2" tone="danger" onPress={() => void removeEditing()} />
+                <TextButton label="Cancel" onPress={() => setEditing(null)} />
+              </Row>
+            </Row>
+          ) : null}
+          {!editing && hint ? <Body style={{ color: colors.accent }}>{hint}</Body> : null}
+          {!editing && lastLine ? <Muted>{lastLine}</Muted> : null}
+          {editing && editing.seconds != null ? null : (
           <Row style={{ alignItems: 'flex-start', marginTop: 4 }}>
             {ex.log === 'weight' || ex.log === 'assist' ? (
               <Stepper
@@ -253,23 +296,40 @@ export default function Workout() {
                 caption={ex.log === 'assist' ? 'assist kg' : 'kg'}
               />
             ) : null}
-            <Stepper value={reps} onChange={setReps} step={1} min={0} max={100} caption={step.item.perSide ? 'reps / side' : 'reps'} />
+            <Stepper value={reps} onChange={setReps} step={1} min={0} max={100} decimals={false} caption={step.item.perSide ? 'reps / side' : 'reps'} />
           </Row>
+          )}
         </Card>
       ) : null}
 
       {mine.length ? (
         <Card>
+          <Muted style={{ fontSize: 12 }}>Tap a set to fix it</Muted>
           {mine.map((s) => (
-            <Row key={s.id} style={{ justifyContent: 'space-between' }}>
+            <Pressable
+              key={s.id}
+              accessibilityRole="button"
+              accessibilityLabel={`Edit set ${s.set_no}`}
+              onPress={() => startEdit(s)}
+              style={({ pressed }) => ({
+                flexDirection: 'row',
+                alignItems: 'center',
+                justifyContent: 'space-between',
+                paddingVertical: 6,
+                opacity: pressed ? 0.6 : 1,
+                borderRadius: 8,
+                backgroundColor: editing?.id === s.id ? colors.raised : 'transparent',
+              })}
+            >
               <Label>Set {s.set_no}</Label>
               <Row>
                 <Muted>
                   {s.seconds != null ? `${s.seconds}s` : `${s.weight_kg != null ? `${fmtKg(s.weight_kg)} × ` : ''}${s.reps ?? 0}`}
                 </Muted>
+                <Icon name="edit-2" size={14} />
                 <Icon name="check-circle" color={colors.success} />
               </Row>
-            </Row>
+            </Pressable>
           ))}
         </Card>
       ) : null}

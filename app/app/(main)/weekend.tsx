@@ -56,7 +56,7 @@ export default function Weekend() {
 
       <Card>
         <Row>
-          <Stepper value={row.matches} onChange={(v) => set({ matches: v })} step={1} min={0} max={10} caption="matches" />
+          <Stepper value={row.matches} onChange={(v) => set({ matches: v })} step={1} min={0} max={10} decimals={false} caption="matches" />
           <Stepper value={row.overs_bowled} onChange={(v) => set({ overs_bowled: v })} step={1} min={0} max={60} caption="overs bowled" />
         </Row>
       </Card>

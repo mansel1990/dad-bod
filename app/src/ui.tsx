@@ -1,12 +1,13 @@
 import Feather from '@expo/vector-icons/Feather';
 import * as Haptics from 'expo-haptics';
-import type { ComponentProps, ReactNode } from 'react';
+import { useState, type ComponentProps, type ReactNode } from 'react';
 import {
   ActivityIndicator,
   Pressable,
   ScrollView,
   StyleSheet,
   Text,
+  TextInput,
   View,
   type StyleProp,
   type TextStyle,
@@ -213,7 +214,7 @@ export function Scale({
   );
 }
 
-/** − value + with a big number. */
+/** − value + with a big number. Tap the number to type it. */
 export function Stepper({
   value,
   onChange,
@@ -222,6 +223,7 @@ export function Stepper({
   max = 999,
   format,
   caption,
+  decimals = true,
 }: {
   value: number;
   onChange: (v: number) => void;
@@ -230,15 +232,24 @@ export function Stepper({
   max?: number;
   format?: (v: number) => string;
   caption?: string;
+  decimals?: boolean;
 }) {
   const colors = usePalette();
+  const [draft, setDraft] = useState<string | null>(null);
   const clamp = (v: number) => Math.min(max, Math.max(min, Math.round(v * 100) / 100));
+  const commit = () => {
+    if (draft == null) return;
+    const parsed = Number(draft.replace(',', '.'));
+    if (draft.trim() !== '' && Number.isFinite(parsed)) onChange(clamp(decimals ? parsed : Math.round(parsed)));
+    setDraft(null);
+  };
   const button = (icon: IconName, delta: number) => (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={delta < 0 ? 'Less' : 'More'}
+      accessibilityLabel={`${delta < 0 ? 'Less' : 'More'}${caption ? ` ${caption}` : ''}`}
       onPress={() => {
         tap();
+        setDraft(null);
         onChange(clamp(value + delta));
       }}
       style={({ pressed }) => [styles.stepBtn, { backgroundColor: colors.raised, opacity: pressed ? 0.7 : 1 }]}
@@ -248,11 +259,30 @@ export function Stepper({
   );
   return (
     <View style={{ flex: 1, alignItems: 'center', gap: 6 }}>
-      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
         {button('minus', -step)}
-        <Text style={{ minWidth: 72, textAlign: 'center', color: colors.text, fontFamily: fonts.heading, fontSize: 28 }}>
-          {format ? format(value) : value}
-        </Text>
+        <TextInput
+          value={draft ?? (format ? format(value) : String(value))}
+          onFocus={() => setDraft(String(value))}
+          onChangeText={setDraft}
+          onEndEditing={commit}
+          onSubmitEditing={commit}
+          keyboardType={decimals ? 'decimal-pad' : 'number-pad'}
+          selectTextOnFocus
+          returnKeyType="done"
+          accessibilityLabel={caption ?? 'Value'}
+          style={{
+            minWidth: 76,
+            paddingVertical: 4,
+            paddingHorizontal: 6,
+            borderRadius: 10,
+            textAlign: 'center',
+            color: colors.text,
+            backgroundColor: draft != null ? colors.raised : 'transparent',
+            fontFamily: fonts.heading,
+            fontSize: 28,
+          }}
+        />
         {button('plus', step)}
       </View>
       {caption ? <Muted style={{ fontSize: 12 }}>{caption}</Muted> : null}

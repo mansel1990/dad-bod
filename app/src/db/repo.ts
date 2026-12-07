@@ -110,6 +110,7 @@ export async function finishSession(db: SQLiteDatabase, session: SessionRow, eff
 
 export type SetRow = {
   id: string;
+  done_at: string;
   exercise_id: string;
   set_no: number;
   weight_kg: number | null;
@@ -119,7 +120,7 @@ export type SetRow = {
 
 export async function setsInSession(db: SQLiteDatabase, sessionId: string): Promise<SetRow[]> {
   return db.getAllAsync<SetRow>(
-    `select id, exercise_id, set_no, weight_kg, reps, seconds from set_logs
+    `select id, done_at, exercise_id, set_no, weight_kg, reps, seconds from set_logs
      where session_id = ? and deleted_at is null order by done_at`,
     sessionId,
   );
@@ -128,9 +129,19 @@ export async function setsInSession(db: SQLiteDatabase, sessionId: string): Prom
 export async function logSet(
   db: SQLiteDatabase,
   sessionId: string,
-  input: Omit<SetRow, 'id'>,
+  input: Omit<SetRow, 'id' | 'done_at'>,
 ): Promise<void> {
   await saveRow(db, 'set_logs', { id: newId(), session_id: sessionId, done_at: now(), ...input });
+}
+
+/** Fix a set already logged (wrong weight or reps). */
+export async function updateSet(db: SQLiteDatabase, sessionId: string, set: SetRow): Promise<void> {
+  await saveRow(db, 'set_logs', { ...set, session_id: sessionId });
+}
+
+/** Remove a set logged by mistake (soft delete, so it syncs). */
+export async function deleteSet(db: SQLiteDatabase, sessionId: string, set: SetRow): Promise<void> {
+  await saveRow(db, 'set_logs', { ...set, session_id: sessionId, deleted_at: now() });
 }
 
 /** The sets from the most recent other session that included this exercise. */
@@ -147,7 +158,7 @@ export async function lastTimeSets(
   );
   if (!last) return [];
   return db.getAllAsync<SetRow>(
-    `select id, exercise_id, set_no, weight_kg, reps, seconds from set_logs
+    `select id, done_at, exercise_id, set_no, weight_kg, reps, seconds from set_logs
      where session_id = ? and exercise_id = ? and deleted_at is null order by set_no`,
     last.session_id, exerciseId,
   );
