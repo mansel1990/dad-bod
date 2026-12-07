@@ -63,7 +63,23 @@ create table demo_cache (
 );
 `;
 
-const migrations: { id: string; sql: string }[] = [{ id: '001_init', sql: initSql }];
+const migrations: { id: string; sql: string }[] = [
+  { id: '001_init', sql: initSql },
+  {
+    // Sign-in moved from Google (email) to username. The profile row is only a
+    // cache of the signed-in user, refilled at sign-in, so it is safe to rebuild.
+    id: '002_profile_username',
+    sql: `
+drop table if exists profile;
+create table profile (
+  id integer primary key check (id = 1),
+  user_id text not null,
+  username text not null,
+  name text,
+  program_start text not null
+);`,
+  },
+];
 
 export async function migrate(db: SQLiteDatabase): Promise<void> {
   await db.execAsync(`
