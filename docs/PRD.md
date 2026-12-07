@@ -73,7 +73,7 @@ MuscleWiki publishes no terms on caching. That's fine for a personal app; check 
 | `GOOGLE_CLIENT_ID` | API | Web OAuth client id (audience check) |
 | `MUSCLEWIKI_API_KEY` | API | Demo lookup (optional) |
 | `BLOB_READ_WRITE_TOKEN` | API | Vercel Blob for cached demos (added automatically when Blob is connected) |
-| `EXPO_PUBLIC_API_BASE_URL` | App | e.g. `https://dad-bod.vercel.app` |
+| `EXPO_PUBLIC_API_BASE_URL` | App | e.g. `https://dad-bod-brown.vercel.app` |
 | `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | App | Same value as `GOOGLE_CLIENT_ID` |
 
 Package name: `com.sanjay.dadbod`.
