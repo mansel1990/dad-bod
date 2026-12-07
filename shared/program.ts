@@ -46,7 +46,7 @@ const cooldown: Block = {
   title: 'Cooldown',
   minutes: 10,
   items: [
-    { ex: 'walk', seconds: 150, note: 'Or easy bike' },
+    { ex: 'bike', seconds: 150, note: 'Or an easy walk' },
     { ex: 'hip_flexor_stretch', seconds: 40, perSide: true },
     { ex: 'quad_stretch', seconds: 30, perSide: true },
     { ex: 'hamstring_stretch', seconds: 40, perSide: true },
@@ -54,7 +54,7 @@ const cooldown: Block = {
     { ex: 'calf_stretch', seconds: 30, perSide: true },
     { ex: 'chest_stretch', seconds: 30 },
     { ex: 'lat_stretch', seconds: 30 },
-    { ex: 'childs_pose', seconds: 60 },
+    { ex: 'childs_pose', seconds: 60, note: 'Slow breathing' },
   ],
 };
 
@@ -77,21 +77,19 @@ export const week: Record<DayKey, Day> = {
       },
       {
         kind: 'main', title: 'Main', minutes: 45, items: [
-          { ex: 'db_bench', sets: 3, reps: [8, 10], rest: 90, note: 'Do one light practice set first' },
-          { ex: 'assisted_pullup', sets: 3, reps: [6, 8], rest: 90 },
+          { ex: 'db_bench', sets: 3, reps: [8, 10], rest: 90, note: 'Or the chest press machine' },
+          { ex: 'lat_pulldown', sets: 3, reps: [8, 10], rest: 90 },
           { ex: 'cable_row', sets: 3, reps: [10, 10], rest: 75 },
-          { ex: 'db_shoulder_press', sets: 2, reps: [10, 10], rest: 75 },
-          { ex: 'face_pull', sets: 2, reps: [15, 15], rest: 45, superset: 'A' },
+          { ex: 'db_shoulder_press', sets: 2, reps: [10, 10], rest: 75, note: 'Or the shoulder press machine' },
+          { ex: 'face_pull', sets: 2, reps: [15, 15], rest: 0, superset: 'A' },
           { ex: 'cable_ext_rotation', sets: 2, reps: [12, 12], perSide: true, rest: 60, superset: 'A' },
-          { ex: 'plank', sets: 2, seconds: 40, rest: 45 },
-          { ex: 'pallof_press', sets: 2, reps: [10, 10], perSide: true, rest: 45 },
-          { ex: 'dead_bug', sets: 2, reps: [8, 8], perSide: true, rest: 45 },
+          { ex: 'pallof_press', sets: 2, reps: [10, 10], perSide: true, rest: 0, superset: 'B' },
+          { ex: 'dead_bug', sets: 2, reps: [8, 8], perSide: true, rest: 45, superset: 'B' },
         ],
       },
       {
-        kind: 'finisher', title: 'Finisher', minutes: 10, items: [
-          { ex: 'push_up', sets: 2, note: 'Stop 2–3 reps before you can\'t do another', rest: 60 },
-          { ex: 'bike', seconds: 480, note: 'Easy, flushes the legs after the weekend' },
+        kind: 'finisher', title: 'Finisher', minutes: 8, items: [
+          { ex: 'bike', seconds: 480, note: 'Easy. Helps the knees recover from the weekend.' },
         ],
       },
       cooldown,
@@ -115,14 +113,13 @@ export const week: Record<DayKey, Day> = {
       },
       {
         kind: 'main', title: 'Main', minutes: 45, items: [
-          { ex: 'leg_press', sets: 3, reps: [10, 10], rest: 90 },
-          { ex: 'rdl', sets: 3, reps: [8, 8], rest: 90 },
-          { ex: 'split_squat', sets: 2, reps: [8, 8], perSide: true, rest: 75 },
+          { ex: 'goblet_box_squat', sets: 3, reps: [10, 10], rest: 90, note: 'Tap the bench at 90°' },
+          { ex: 'rdl', sets: 3, reps: [8, 8], rest: 90, note: 'Dumbbells or barbell' },
+          { ex: 'split_squat', sets: 2, reps: [8, 8], perSide: true, rest: 75, note: 'Front shin vertical. Stop if the knee complains.' },
           { ex: 'leg_curl', sets: 3, reps: [10, 12], rest: 60 },
-          { ex: 'band_knee_ext', sets: 2, reps: [15, 15], perSide: true, rest: 45 },
-          { ex: 'calf_raise', sets: 3, reps: [12, 15], rest: 45 },
+          { ex: 'leg_extension', sets: 2, reps: [15, 15], rest: 45, note: 'Light. Pause 1 second at the top.' },
+          { ex: 'calf_raise', sets: 3, reps: [12, 15], rest: 45, note: 'Slow on the way down' },
           { ex: 'side_plank', sets: 2, seconds: 30, perSide: true, rest: 30 },
-          { ex: 'dead_bug', sets: 2, reps: [8, 8], perSide: true, rest: 30 },
         ],
       },
       {
@@ -148,19 +145,19 @@ export const week: Record<DayKey, Day> = {
     blocks: [
       {
         kind: 'warmup', title: 'Warm-up', minutes: 12, items: [
-          { ex: 'bike', seconds: 300, note: 'Or easy row' },
+          { ex: 'bike', seconds: 300 },
           { ex: 'worlds_greatest', reps: 5, perSide: true },
           { ex: 'band_side_walk', reps: 10, note: 'Steps each way' },
           { ex: 'band_pull_apart', reps: 15 },
-          { ex: 'med_ball_rotation', reps: 8, perSide: true },
+          { ex: 'cable_woodchop', reps: 8, perSide: true, note: 'Light' },
         ],
       },
       {
         kind: 'main', title: 'Main', minutes: 45, items: [
-          { ex: 'med_ball_throw', sets: 3, reps: [5, 5], perSide: true, rest: 75, note: 'First, while you\'re fresh' },
-          { ex: 'assisted_pullup', sets: 3, reps: [6, 8], rest: 90 },
+          { ex: 'cable_woodchop', sets: 3, reps: [6, 6], perSide: true, rest: 75, note: 'Explosive. First, while you\'re fresh.' },
+          { ex: 'inverted_row', sets: 3, reps: [6, 8], rest: 90, note: 'Or band-assisted pull-ups on the high bar' },
           { ex: 'push_up', sets: 3, note: 'Stop 2–3 reps before you can\'t do another', rest: 75 },
-          { ex: 'hip_thrust', sets: 3, reps: [10, 10], rest: 90 },
+          { ex: 'hip_thrust', sets: 3, reps: [10, 10], rest: 90, note: 'Back against the bench' },
           { ex: 'chest_supported_row', sets: 2, reps: [10, 10], rest: 60 },
           { ex: 'lateral_raise', sets: 2, reps: [12, 15], rest: 45 },
           { ex: 'plank', sets: 2, seconds: 40, rest: 45 },
@@ -168,7 +165,7 @@ export const week: Record<DayKey, Day> = {
       },
       {
         kind: 'finisher', title: 'Finisher', minutes: 10, items: [
-          { ex: 'rower', seconds: 600, note: 'Steady. From week 7: 30s hard / 60s easy × 6' },
+          { ex: 'bike', seconds: 600, note: 'Steady bike or elliptical. From week 7: 30s hard / 60s easy × 6' },
         ],
       },
       cooldown,
