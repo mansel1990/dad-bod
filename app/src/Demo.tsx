@@ -2,7 +2,7 @@ import { useVideoPlayer, VideoView } from 'expo-video';
 import * as Linking from 'expo-linking';
 import { ActivityIndicator, Pressable, View } from 'react-native';
 import { demoSearchUrl, type Exercise } from '../../shared/exercises';
-import { useDemo } from './demo';
+import { useDemo } from './useDemo';
 import { usePalette } from './theme';
 import { Icon, Label, Muted } from './ui';
 
