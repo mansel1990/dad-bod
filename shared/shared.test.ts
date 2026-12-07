@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { exercises } from './exercises';
+import { exerciseSteps } from './exerciseSteps';
 import { DAY_KEYS, week } from './program';
 import { suggestNext } from './progression';
 import { dayKeyFor, effectiveSets, repsLabel, trainingWeek, weekendFor } from './schedule';
@@ -14,6 +15,10 @@ describe('program', () => {
     for (const ex of Object.values(exercises)) {
       for (const swap of ex.swaps ?? []) expect(exercises[swap], `${ex.id} → ${swap}`).toBeDefined();
     }
+  });
+
+  it('only has steps for known exercises', () => {
+    for (const id of Object.keys(exerciseSteps)) expect(exercises[id], id).toBeDefined();
   });
 
   it('has four gym days', () => {

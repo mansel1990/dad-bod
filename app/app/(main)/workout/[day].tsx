@@ -5,7 +5,7 @@ import { exercise as getExercise } from '../../../../shared/exercises';
 import { isLoggedItem, week, type Block, type DayKey, type Item } from '../../../../shared/program';
 import { fmtKg, suggestNext, suggestionLine } from '../../../../shared/progression';
 import { effectiveSets, repsLabel, trainingWeek } from '../../../../shared/schedule';
-import { Demo } from '../../../src/Demo';
+import { Demo, HowTo } from '../../../src/Demo';
 import {
   deleteSet,
   finishSession,
@@ -352,6 +352,8 @@ export default function Workout() {
           </Row>
         ) : null}
       </Card>
+
+      <HowTo exercise={ex} />
 
       {getExercise(step.item.ex).swaps?.length || swaps[index] ? (
         <Row style={{ flexWrap: 'wrap' }}>

@@ -107,8 +107,3 @@ const DEMO_BASE = 'https://raw.githubusercontent.com/yuhonas/free-exercise-db/ma
 export function demoFrames(ex: Exercise): [string, string] | null {
   return ex.demo ? [`${DEMO_BASE}/${ex.demo}/0.jpg`, `${DEMO_BASE}/${ex.demo}/1.jpg`] : null;
 }
-
-/** Fallback when there are no demo photos. */
-export function demoSearchUrl(ex: Exercise): string {
-  return `https://www.youtube.com/results?search_query=${encodeURIComponent(`${ex.name} proper form`)}`;
-}

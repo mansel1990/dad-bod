@@ -54,9 +54,13 @@ Synced tables: `sessions`, `set_logs`, `journal_entries`, `cricket_logs`, `body_
 
 ## Exercise demos
 
-Demo photos come from [free-exercise-db](https://github.com/yuhonas/free-exercise-db), which is public domain. Each exercise has a start photo and an end photo, and the app flips between them every 0.9 s as a loop, loading them straight from GitHub. No key, server or storage is needed. The mapping is the `demo` field in `shared/exercises.ts`. An exercise without a match (for example the wall sit or the 90/90 stretch) shows a "Watch a form video" link to a YouTube search instead.
+All demos live inside the app. There are no YouTube links, so they work in the gym without a signal.
 
-MuscleWiki's videos were the first plan, but its free plan can't be called from a server, so that would need a paid plan.
+1. **Animated GIFs (34 exercises):** bundled in `app/assets/demos/` (about 3 MB), from the Gym visual set in `hasaneyldrm/exercises-dataset`, with the credit "© Gym visual — gymvisual.com" shown on every GIF. **This is for personal use only.** Gym visual's own terms apply, so buy a licence before sharing the app outside the family.
+2. **Start/end photos:** for exercises without a GIF, photos from free-exercise-db (public domain) flip as a loop.
+3. **Written "How to do it" steps** for 45 exercises, in `shared/exerciseSteps.ts`. The text comes from the same two datasets (MIT and public domain). They're collapsed during a workout and open on the exercise screen.
+
+Exercises with none of these (such as the wall sit or 90/90 stretch) rely on their form cues and breathing line.
 
 ## Environment
 
