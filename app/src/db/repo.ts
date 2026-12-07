@@ -237,3 +237,75 @@ export async function saveWeight(db: SQLiteDatabase, kg: number): Promise<void> 
     waist_cm: existing?.waist_cm ?? null,
   });
 }
+
+// ---------- history
+
+export type HistoryDay = {
+  date: string;
+  session: { day_key: DayKey; effort: number | null; sets: number } | null;
+  journal: { energy: number | null; knee_pain: number | null; note: string | null } | null;
+  cricket: { matches: number; overs_bowled: number; knee_pain: number | null } | null;
+};
+
+/** Every day with a finished workout, a journal or a weekend log, newest first. */
+export async function historyDays(db: SQLiteDatabase, limit = 60): Promise<HistoryDay[]> {
+  const sessions = await db.getAllAsync<{ session_date: string; day_key: DayKey; effort: number | null; sets: number }>(
+    `select s.session_date, s.day_key, s.effort,
+       (select count(*) from set_logs l where l.session_id = s.id and l.deleted_at is null) as sets
+     from sessions s where s.finished_at is not null and s.deleted_at is null
+     order by s.session_date desc limit ?`,
+    limit,
+  );
+  const journals = await db.getAllAsync<{ entry_date: string; energy: number | null; knee_pain: number | null; note: string | null }>(
+    `select entry_date, energy, knee_pain, note from journal_entries
+     where deleted_at is null order by entry_date desc limit ?`,
+    limit,
+  );
+  const cricket = await db.getAllAsync<{ weekend_of: string; matches: number; overs_bowled: number; knee_pain: number | null }>(
+    `select weekend_of, matches, overs_bowled, knee_pain from cricket_logs
+     where deleted_at is null order by weekend_of desc limit ?`,
+    limit,
+  );
+  const byDate = new Map<string, HistoryDay>();
+  const day = (date: string) => {
+    let d = byDate.get(date);
+    if (!d) {
+      d = { date, session: null, journal: null, cricket: null };
+      byDate.set(date, d);
+    }
+    return d;
+  };
+  for (const s of sessions) day(s.session_date).session = { day_key: s.day_key, effort: s.effort, sets: s.sets };
+  for (const j of journals) day(j.entry_date).journal = { energy: j.energy, knee_pain: j.knee_pain, note: j.note };
+  for (const c of cricket) day(c.weekend_of).cricket = { matches: c.matches, overs_bowled: c.overs_bowled, knee_pain: c.knee_pain };
+  return [...byDate.values()].sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, limit);
+}
+
+/** Finished gym sessions in the Monday-to-Sunday week containing `date`. */
+export async function sessionsThisWeek(db: SQLiteDatabase, date = new Date()): Promise<number> {
+  const monday = new Date(date);
+  monday.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  const row = await db.getFirstAsync<{ n: number }>(
+    `select count(distinct session_date) as n from sessions
+     where finished_at is not null and deleted_at is null and session_date >= ?`,
+    isoDate(monday),
+  );
+  return row?.n ?? 0;
+}
+
+export type DayDetail = {
+  sessions: (SessionRow & { sets: SetRow[] })[];
+  journal: JournalRow | null;
+  cricket: CricketRow | null;
+};
+
+export async function dayDetail(db: SQLiteDatabase, date: string): Promise<DayDetail> {
+  const sessions = await db.getAllAsync<SessionRow>(
+    `select id, day_key, session_date, started_at, finished_at, effort from sessions
+     where session_date = ? and deleted_at is null order by started_at`,
+    date,
+  );
+  const withSets = [];
+  for (const s of sessions) withSets.push({ ...s, sets: await setsInSession(db, s.id) });
+  return { sessions: withSets, journal: await journalOn(db, date), cricket: await cricketFor(db, date) };
+}

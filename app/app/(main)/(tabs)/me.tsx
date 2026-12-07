@@ -1,13 +1,14 @@
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useState } from 'react';
 import { Alert, Switch } from 'react-native';
 import { trainingWeek } from '../../../../shared/schedule';
-import { latestWeight, loadProfile, saveWeight, type Profile } from '../../../src/db/repo';
+import { latestWeight, loadProfile, saveWeight, sessionsThisWeek, type Profile } from '../../../src/db/repo';
 import { DEFAULT_REMINDERS, loadReminderPrefs, saveReminderPrefs, type ReminderPrefs } from '../../../src/notifications';
 import { useSession } from '../../../src/session';
 import { syncSoon } from '../../../src/sync';
 import { usePalette } from '../../../src/theme';
-import { Card, H1, Kicker, Label, MainButton, Muted, Row, Screen, Stepper, TextButton } from '../../../src/ui';
+import { Card, H1, Icon, Kicker, Label, MainButton, Muted, Row, Screen, Stepper, TextButton } from '../../../src/ui';
+import { View } from 'react-native';
 
 const toMin = (t: string) => {
   const [h, m] = t.split(':').map(Number);
@@ -52,6 +53,8 @@ export default function Me() {
   const [weight, setWeight] = useState(75);
   const [weightNote, setWeightNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [done, setDone] = useState(0);
+  const router = useRouter();
 
   useFocusEffect(
     useCallback(() => {
@@ -60,6 +63,7 @@ export default function Me() {
         const p = await loadReminderPrefs(db);
         setPrefs(p);
         setSaved(p);
+        setDone(await sessionsThisWeek(db));
         const w = await latestWeight(db);
         if (w) {
           setWeight(w.weight_kg);
@@ -94,6 +98,15 @@ export default function Me() {
       <Kicker>{profile ? `WEEK ${trainingWeek(profile.program_start, new Date())} OF THE PROGRAMME` : 'YOU'}</Kicker>
       <H1>{profile?.name?.split(' ')[0] ?? 'Captain'}</H1>
       <Muted>{profile?.email}</Muted>
+
+      <Card onPress={() => router.push('/history')} style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+        <Icon name="book-open" color={colors.accent} />
+        <View style={{ flex: 1 }}>
+          <Label>History</Label>
+          <Muted>{done} of 4 sessions this week · workouts, journals, weekends</Muted>
+        </View>
+        <Icon name="chevron-right" />
+      </Card>
 
       <Card>
         <Label>Body weight</Label>

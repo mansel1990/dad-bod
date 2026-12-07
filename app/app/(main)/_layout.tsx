@@ -72,6 +72,8 @@ export default function MainLayout() {
         <Stack.Screen name="journal" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="weekend" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
         <Stack.Screen name="exercise/[id]" options={{ presentation: 'modal', animation: 'slide_from_bottom' }} />
+        <Stack.Screen name="history/index" />
+        <Stack.Screen name="history/[date]" />
       </Stack>
     </Ready>
   );

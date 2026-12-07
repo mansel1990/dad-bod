@@ -1,4 +1,4 @@
-import { useRouter } from 'expo-router';
+import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useState } from 'react';
 import { Pressable, TextInput } from 'react-native';
 import { isoDate } from '../../../shared/schedule';
@@ -13,7 +13,12 @@ export default function Journal() {
   const { db } = useSession();
   const router = useRouter();
   const colors = usePalette();
-  const today = isoDate(new Date());
+  const params = useLocalSearchParams<{ date?: string }>();
+  const isToday = !params.date || params.date === isoDate(new Date());
+  const today = params.date ?? isoDate(new Date());
+  const dateLabel = isToday
+    ? 'TODAY'
+    : new Date(`${today}T00:00:00`).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' }).toUpperCase();
   const [row, setRow] = useState<JournalRow | null>(null);
   const [hadSession, setHadSession] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -61,12 +66,12 @@ export default function Journal() {
       }
     >
       <Row style={{ justifyContent: 'space-between' }}>
-        <Kicker>JOURNAL · TODAY</Kicker>
+        <Kicker>JOURNAL · {dateLabel}</Kicker>
         <Pressable accessibilityLabel="Close" hitSlop={12} onPress={() => router.back()}>
           <Icon name="x" size={24} />
         </Pressable>
       </Row>
-      <H1>How's the body?</H1>
+      <H1>{isToday ? "How's the body?" : 'Edit journal'}</H1>
       <Muted>Four taps. The knee number matters most.</Muted>
 
       <Card>
@@ -102,14 +107,15 @@ export default function Journal() {
       ) : null}
 
       <Card>
-        <Label>Note (optional)</Label>
+        <Label>Anything else?</Label>
+        <Muted>How the session went, a niggle, what to try next time. Optional.</Muted>
         <TextInput
           value={row.note ?? ''}
           onChangeText={(t) => set({ note: t })}
-          placeholder="Anything worth remembering?"
+          placeholder="e.g. Bench felt easy, go up next week. Left knee a bit stiff after leg press."
           placeholderTextColor={colors.textMuted}
           multiline
-          style={{ minHeight: 64, color: colors.text, fontFamily: fonts.body, fontSize: 15, textAlignVertical: 'top' }}
+          style={{ minHeight: 110, backgroundColor: colors.raised, borderRadius: 12, padding: 12, color: colors.text, fontFamily: fonts.body, fontSize: 15, textAlignVertical: 'top' }}
         />
       </Card>
     </Screen>
