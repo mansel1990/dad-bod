@@ -1,11 +1,9 @@
 import type { ExpoConfig } from 'expo/config';
 
 const apiBaseUrl = process.env.EXPO_PUBLIC_API_BASE_URL;
-const googleWebClientId = process.env.EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID;
 
 if (process.env.EAS_BUILD) {
   if (!apiBaseUrl) throw new Error('EXPO_PUBLIC_API_BASE_URL is required');
-  if (!googleWebClientId) throw new Error('EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID is required');
 }
 
 const config: ExpoConfig = {
@@ -43,11 +41,9 @@ const config: ExpoConfig = {
       'expo-splash-screen',
       { backgroundColor: '#14100C', image: './assets/splash-icon.png', imageWidth: 180 },
     ],
-    '@react-native-google-signin/google-signin',
   ],
   extra: {
     apiBaseUrl,
-    googleWebClientId,
     eas: { projectId: 'ef1e8f86-21ab-4a75-9e5f-6f29326b606b' },
   },
 };

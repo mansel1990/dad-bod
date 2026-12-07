@@ -10,8 +10,7 @@
     "typecheck": "tsc --noEmit",
     "migrate": "node --env-file=.env --experimental-strip-types db/migrate.ts",
     "dev-token": "node --env-file=.env --experimental-strip-types db/dev-token.ts",
-    "delete-dev-user": "node --env-file=.env --experimental-strip-types db/delete-dev-user.ts",
-    "migrate:ci": "node --experimental-strip-types db/migrate.ts"
+    "delete-dev-user": "node --env-file=.env --experimental-strip-types db/delete-dev-user.ts"
   },
   "devDependencies": {
     "@types/node": "^22.15.21",
@@ -22,7 +21,6 @@
   "dependencies": {
     "@neondatabase/serverless": "^1.1.0",
     "@vercel/blob": "^2.0.0",
-    "google-auth-library": "^11.1.0",
     "jose": "^6.2.12",
     "ws": "^8.21.3",
     "zod": "^3.25.76"

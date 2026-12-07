@@ -2,7 +2,12 @@ import { z, type ZodError, type ZodTypeAny } from 'zod';
 import { syncTables, type Column, type SyncTableName } from '../../shared/syncTables.js';
 import { HttpError } from './errors.js';
 
-export const googleAuthSchema = z.object({ idToken: z.string().min(20) });
+export const passwordAuthSchema = z.object({
+  mode: z.enum(['signin', 'signup']),
+  email: z.string().trim().email().max(200),
+  password: z.string().min(8, 'Password must be at least 8 characters').max(200),
+  name: z.string().trim().min(1).max(80).optional(),
+});
 
 export const patchMeSchema = z
   .object({

@@ -6,7 +6,7 @@ Sanjay is starting the gym in December 2026 to stay fit for weekend cricket (pac
 
 ## Users
 
-One person signs in with Google. The APK may be shared with family later, so all data is separate per user, as in AllSquare.
+One person signs in with email and password. The APK may be shared with family later, so all data is separate per user, as in AllSquare.
 
 ## Scope for v1
 
@@ -42,7 +42,7 @@ Weeks 1–2 cap every main exercise at 2 sets. From week 3, sets follow the plan
 This is the same as AllSquare.
 
 - `app/`: Expo SDK 57, expo-router, Android-only APK through EAS, expo-sqlite (offline), expo-secure-store (JWT), expo-notifications (reminders), expo-video plus expo-file-system (cached demos), Poppins.
-- `api/`: Vercel Node functions. Google ID token verified with google-auth-library, app JWT signed with jose for 90 days, request bodies checked with zod.
+- `api/`: Vercel Node functions. email + password (scrypt hash in Postgres), app JWT signed with jose for 90 days, request bodies checked with zod.
 - `db/`: Neon Postgres in its own Vercel project. Everything lives in schema `dadbod`.
 - `shared/`: exercise catalogue, programme, schedule maths, progression, sync table definitions, theme. These are used by both the API and the app.
 
@@ -70,10 +70,9 @@ MuscleWiki publishes no terms on caching. That's fine for a personal app; check 
 | --- | --- | --- |
 | `DATABASE_URL` | API | Neon connection string |
 | `JWT_SECRET` | API | App JWT |
-| `GOOGLE_CLIENT_ID` | API | Web OAuth client id (audience check) |
+| `ALLOWED_EMAILS` | API | Optional comma list; when set, only these emails can create an account |
 | `MUSCLEWIKI_API_KEY` | API | Demo lookup (optional) |
 | `BLOB_READ_WRITE_TOKEN` | API | Vercel Blob for cached demos (added automatically when Blob is connected) |
 | `EXPO_PUBLIC_API_BASE_URL` | App | e.g. `https://dad-bod-brown.vercel.app` |
-| `EXPO_PUBLIC_GOOGLE_WEB_CLIENT_ID` | App | Same value as `GOOGLE_CLIENT_ID` |
 
 Package name: `com.sanjay.dadbod`.

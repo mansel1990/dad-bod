@@ -12,7 +12,10 @@ async function readBody(response: Response): Promise<unknown> {
 }
 
 function errorMessage(body: unknown, status: number): string {
-  if (body && typeof body === 'object' && 'message' in body && typeof body.message === 'string') return body.message;
+  if (body && typeof body === 'object' && 'message' in body && typeof body.message === 'string') {
+    // "password: Password must be…" → "Password must be…"
+    return body.message.replace(/^[a-z_.0-9]+: /, '');
+  }
   return `Request failed (${status})`;
 }
 
@@ -27,11 +30,13 @@ function asProfile(value: unknown): Profile {
   };
 }
 
-export async function exchangeGoogleIdToken(idToken: string): Promise<{ jwt: string; profile: Profile }> {
-  const response = await fetch(`${apiBaseUrl()}/api/auth/google`, {
+export type AuthInput = { mode: 'signin' | 'signup'; email: string; password: string; name?: string };
+
+export async function authenticate(input: AuthInput): Promise<{ jwt: string; profile: Profile }> {
+  const response = await fetch(`${apiBaseUrl()}/api/auth/password`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ idToken }),
+    body: JSON.stringify(input),
   });
   const body = await readBody(response);
   if (!response.ok) throw new Error(errorMessage(body, response.status));
